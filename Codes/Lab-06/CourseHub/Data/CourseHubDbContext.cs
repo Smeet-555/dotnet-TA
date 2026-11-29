@@ -1,0 +1,175 @@
+using Microsoft.EntityFrameworkCore;
+using CourseHub.Models;
+
+namespace CourseHub.Data
+{
+    public class CourseHubDbContext : DbContext
+    {
+        public CourseHubDbContext(DbContextOptions<CourseHubDbContext> options)
+            : base(options)
+        {
+        }
+
+        public DbSet<Role> Roles { get; set; } = null!;
+        public DbSet<User> Users { get; set; } = null!;
+        public DbSet<Course> Courses { get; set; } = null!;
+        public DbSet<Assignment> Assignments { get; set; } = null!;
+        public DbSet<Submission> Submissions { get; set; } = null!;
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            // Configure Role entity
+            modelBuilder.Entity<Role>()
+                .ToTable("Roles")
+                .HasKey(e => e.RoleId);
+            modelBuilder.Entity<Role>()
+                .Property(e => e.RoleName)
+                .IsRequired()
+                .HasMaxLength(50);
+
+            // Configure User entity
+            modelBuilder.Entity<User>()
+                .ToTable("Users")
+                .HasKey(e => e.UserId);
+            modelBuilder.Entity<User>()
+                .Property(e => e.RoleId)
+                .IsRequired();
+            modelBuilder.Entity<User>()
+                .Property(e => e.FullName)
+                .IsRequired()
+                .HasMaxLength(100);
+            modelBuilder.Entity<User>()
+                .Property(e => e.Email)
+                .IsRequired()
+                .HasMaxLength(150);
+            modelBuilder.Entity<User>()
+                .Property(e => e.PasswordHash)
+                .IsRequired();
+            modelBuilder.Entity<User>()
+                .Property(e => e.ProfilePicturePath)
+                .HasMaxLength(500);
+
+            // Configure Course entity
+            modelBuilder.Entity<Course>()
+                .ToTable("Courses")
+                .HasKey(e => e.CourseId);
+            modelBuilder.Entity<Course>()
+                .Property(e => e.CourseCode)
+                .IsRequired()
+                .HasMaxLength(20);
+            modelBuilder.Entity<Course>()
+                .Property(e => e.CourseTitle)
+                .IsRequired()
+                .HasMaxLength(150);
+            modelBuilder.Entity<Course>()
+                .Property(e => e.FacultyId)
+                .IsRequired();
+
+            // Configure Assignment entity
+            modelBuilder.Entity<Assignment>()
+                .ToTable("Assignments")
+                .HasKey(e => e.AssignmentId);
+            modelBuilder.Entity<Assignment>()
+                .Property(e => e.CourseId)
+                .IsRequired();
+            modelBuilder.Entity<Assignment>()
+                .Property(e => e.Title)
+                .IsRequired()
+                .HasMaxLength(200);
+            modelBuilder.Entity<Assignment>()
+                .Property(e => e.CreatedBy)
+                .IsRequired();
+
+            // Configure Submission entity
+            modelBuilder.Entity<Submission>()
+                .ToTable("Submissions")
+                .HasKey(e => e.SubmissionId);
+            modelBuilder.Entity<Submission>()
+                .Property(e => e.AssignmentId)
+                .IsRequired();
+            modelBuilder.Entity<Submission>()
+                .Property(e => e.StudentId)
+                .IsRequired();
+            modelBuilder.Entity<Submission>()
+                .Property(e => e.FilePath)
+                .IsRequired()
+                .HasMaxLength(500);
+            modelBuilder.Entity<Submission>()
+                .Property(e => e.Status)
+                .IsRequired()
+                .HasMaxLength(50);
+
+            // Relationship 1: Roles → Users (One-to-many)
+            modelBuilder.Entity<User>()
+                .HasOne(u => u.Role)
+                .WithMany(r => r.Users)
+                .HasForeignKey(u => u.RoleId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // Relationship 2: Users → Courses via FacultyId (One-to-many)
+            modelBuilder.Entity<Course>()
+                .HasOne(c => c.Faculty)
+                .WithMany(u => u.FacultyCourses)
+                .HasForeignKey(c => c.FacultyId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // Relationship 3: Users → Courses via CreatedBy (One-to-many, optional)
+            modelBuilder.Entity<Course>()
+                .HasOne(c => c.CreatedByUser)
+                .WithMany(u => u.CreatedCourses)
+                .HasForeignKey(c => c.CreatedBy)
+                .OnDelete(DeleteBehavior.SetNull);
+
+            // Relationship 4: Users → Courses via UpdatedBy (One-to-many, optional)
+            modelBuilder.Entity<Course>()
+                .HasOne(c => c.UpdatedByUser)
+                .WithMany(u => u.UpdatedCourses)
+                .HasForeignKey(c => c.UpdatedBy)
+                .OnDelete(DeleteBehavior.SetNull);
+
+            // Relationship 5: Courses → Assignments (One-to-many)
+            modelBuilder.Entity<Assignment>()
+                .HasOne(a => a.Course)
+                .WithMany(c => c.Assignments)
+                .HasForeignKey(a => a.CourseId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // Relationship 6: Users → Assignments via CreatedBy (One-to-many)
+            modelBuilder.Entity<Assignment>()
+                .HasOne(a => a.CreatedByUser)
+                .WithMany(u => u.CreatedAssignments)
+                .HasForeignKey(a => a.CreatedBy)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // Relationship 7: Users → Assignments via UpdatedBy (One-to-many, optional)
+            modelBuilder.Entity<Assignment>()
+                .HasOne(a => a.UpdatedByUser)
+                .WithMany(u => u.UpdatedAssignments)
+                .HasForeignKey(a => a.UpdatedBy)
+                .OnDelete(DeleteBehavior.SetNull);
+
+            // Relationship 8: Assignments → Submissions (One-to-many)
+            modelBuilder.Entity<Submission>()
+                .HasOne(s => s.Assignment)
+                .WithMany(a => a.Submissions)
+                .HasForeignKey(s => s.AssignmentId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // Relationship 9: Users → Submissions via StudentId (One-to-many)
+            modelBuilder.Entity<Submission>()
+                .HasOne(s => s.Student)
+                .WithMany(u => u.StudentSubmissions)
+                .HasForeignKey(s => s.StudentId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // Relationship 10: Users → Submissions via GradedBy (One-to-many, optional)
+            modelBuilder.Entity<Submission>()
+                .HasOne(s => s.GradedByUser)
+                .WithMany(u => u.GradedSubmissions)
+                .HasForeignKey(s => s.GradedBy)
+                .OnDelete(DeleteBehavior.SetNull);
+        }
+    }
+}

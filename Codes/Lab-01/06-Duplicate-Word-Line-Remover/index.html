@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanText - Duplicate Word/Line Remover</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2v20M2 12h20"/>
+                    <path d="m19 5-7 7-7-7"/>
+                    <path d="m19 19-7-7-7 7"/>
+                </svg>
+                <span class="logo-text">CleanText</span>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-icon" id="themeToggle" title="Toggle Theme">
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/>
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab active" data-tab="words">Remove Duplicate Words</button>
+                <button class="tab" data-tab="lines">Remove Duplicate Lines</button>
+                <button class="tab" data-tab="tools">Text Tools</button>
+            </div>
+
+            <!-- Words Tab -->
+            <div class="tab-content active" id="words-tab">
+                <div class="editor-grid">
+                    <div class="editor-panel input-panel">
+                        <div class="panel-header">
+                            <h3>Input Text</h3>
+                            <div class="panel-actions">
+                                <button class="btn btn-sm" id="pasteInputWords" title="Paste">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                                        <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+                                    </svg>
+                                </button>
+                                <button class="btn btn-sm" id="clearInputWords" title="Clear">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="3 6 5 6 21 6"/>
+                                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <textarea id="inputWords" class="text-editor" placeholder="Paste your text here..."></textarea>
+                        <div class="panel-footer">
+                            <span class="char-count" id="inputWordsCount">0 characters</span>
+                        </div>
+                    </div>
+
+                    <div class="editor-panel output-panel">
+                        <div class="panel-header">
+                            <h3>Cleaned Text</h3>
+                            <div class="panel-actions">
+                                <button class="btn btn-sm" id="copyOutputWords" title="Copy">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                                    </svg>
+                                </button>
+                                <button class="btn btn-sm" id="downloadOutputWords" title="Download">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="7 10 12 15 17 10"/>
+                                        <line x1="12" y1="15" x2="12" y2="3"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <textarea id="outputWords" class="text-editor" readonly placeholder="Cleaned text will appear here..."></textarea>
+                        <div class="panel-footer">
+                            <span class="char-count" id="outputWordsCount">0 characters</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="options-section">
+                    <h3>Word Removal Options</h3>
+                    <div class="options-grid">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="wordCaseSensitive">
+                            <span class="checkbox-custom"></span>
+                            <span>Case Sensitive</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="wordPreserveFirst" checked>
+                            <span class="checkbox-custom"></span>
+                            <span>Preserve First Occurrence</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="wordPreserveOrder" checked>
+                            <span class="checkbox-custom"></span>
+                            <span>Preserve Original Order</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="wordIgnorePunctuation">
+                            <span class="checkbox-custom"></span>
+                            <span>Ignore Punctuation</span>
+                        </label>
+                    </div>
+                    <button class="btn btn-primary" id="removeDuplicateWords">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="3 6 5 6 21 6"/>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                        </svg>
+                        Remove Duplicate Words
+                    </button>
+                </div>
+
+                <div class="stats-section">
+                    <h3>Statistics</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span class="stat-label">Original Words</span>
+                            <span class="stat-value" id="originalWordCount">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Final Words</span>
+                            <span class="stat-value" id="finalWordCount">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Duplicates Removed</span>
+                            <span class="stat-value" id="duplicatesRemoved">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Reduction</span>
+                            <span class="stat-value" id="reductionPercentage">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lines Tab -->
+            <div class="tab-content" id="lines-tab">
+                <div class="editor-grid">
+                    <div class="editor-panel input-panel">
+                        <div class="panel-header">
+                            <h3>Input Lines</h3>
+                            <div class="panel-actions">
+                                <button class="btn btn-sm" id="pasteInputLines" title="Paste">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                                        <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+                                    </svg>
+                                </button>
+                                <button class="btn btn-sm" id="clearInputLines" title="Clear">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="3 6 5 6 21 6"/>
+                                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <textarea id="inputLines" class="text-editor" placeholder="Paste your lines here..."></textarea>
+                        <div class="panel-footer">
+                            <span class="char-count" id="inputLinesCount">0 lines</span>
+                        </div>
+                    </div>
+
+                    <div class="editor-panel output-panel">
+                        <div class="panel-header">
+                            <h3>Cleaned Lines</h3>
+                            <div class="panel-actions">
+                                <button class="btn btn-sm" id="copyOutputLines" title="Copy">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                                    </svg>
+                                </button>
+                                <button class="btn btn-sm" id="downloadOutputLines" title="Download">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="7 10 12 15 17 10"/>
+                                        <line x1="12" y1="15" x2="12" y2="3"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <textarea id="outputLines" class="text-editor" readonly placeholder="Cleaned lines will appear here..."></textarea>
+                        <div class="panel-footer">
+                            <span class="char-count" id="outputLinesCount">0 lines</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="options-section">
+                    <h3>Line Removal Options</h3>
+                    <div class="options-grid">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="lineCaseSensitive">
+                            <span class="checkbox-custom"></span>
+                            <span>Case Sensitive</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="lineTrimWhitespace" checked>
+                            <span class="checkbox-custom"></span>
+                            <span>Trim Whitespace</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="linePreserveFirst" checked>
+                            <span class="checkbox-custom"></span>
+                            <span>Preserve First Occurrence</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="lineIgnoreEmpty" checked>
+                            <span class="checkbox-custom"></span>
+                            <span>Ignore Empty Lines</span>
+                        </label>
+                    </div>
+                    <button class="btn btn-primary" id="removeDuplicateLines">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="3 6 5 6 21 6"/>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                        </svg>
+                        Remove Duplicate Lines
+                    </button>
+                </div>
+
+                <div class="stats-section">
+                    <h3>Statistics</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span class="stat-label">Original Lines</span>
+                            <span class="stat-value" id="originalLineCount">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Final Lines</span>
+                            <span class="stat-value" id="finalLineCount">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Duplicates Removed</span>
+                            <span class="stat-value" id="lineDuplicatesRemoved">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Reduction</span>
+                            <span class="stat-value" id="lineReductionPercentage">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tools Tab -->
+            <div class="tab-content" id="tools-tab">
+                <div class="tools-grid">
+                    <button class="tool-card" data-tool="removeSpaces">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        <h4>Remove Extra Spaces</h4>
+                        <p>Remove multiple spaces and normalize spacing</p>
+                    </button>
+                    <button class="tool-card" data-tool="removeBlankLines">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="8" y1="6" x2="21" y2="6"/>
+                            <line x1="8" y1="12" x2="21" y2="12"/>
+                            <line x1="8" y1="18" x2="21" y2="18"/>
+                            <line x1="3" y1="6" x2="3.01" y2="6"/>
+                            <line x1="3" y1="12" x2="3.01" y2="12"/>
+                            <line x1="3" y1="18" x2="3.01" y2="18"/>
+                        </svg>
+                        <h4>Remove Blank Lines</h4>
+                        <p>Remove all empty lines from text</p>
+                    </button>
+                    <button class="tool-card" data-tool="trimLines">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="4 7 4 4 20 4 20 7"/>
+                            <line x1="9" y1="20" x2="15" y2="20"/>
+                            <line x1="12" y1="4" x2="12" y2="20"/>
+                        </svg>
+                        <h4>Trim Lines</h4>
+                        <p>Remove leading and trailing whitespace from each line</p>
+                    </button>
+                    <button class="tool-card" data-tool="sortLines">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="20" x2="12" y2="10"/>
+                            <line x1="18" y1="20" x2="18" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="16"/>
+                        </svg>
+                        <h4>Sort Lines</h4>
+                        <p>Sort lines alphabetically (A-Z)</p>
+                    </button>
+                    <button class="tool-card" data-tool="reverseLines">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="1 4 1 10 7 10"/>
+                            <polyline points="23 20 23 14 17 14"/>
+                            <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/>
+                        </svg>
+                        <h4>Reverse Lines</h4>
+                        <p>Reverse the order of lines</p>
+                    </button>
+                    <button class="tool-card" data-tool="uppercase">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="4 7 4 4 20 4 20 7"/>
+                            <line x1="9" y1="20" x2="15" y2="20"/>
+                            <line x1="12" y1="4" x2="12" y2="20"/>
+                        </svg>
+                        <h4>UPPERCASE</h4>
+                        <p>Convert all text to uppercase</p>
+                    </button>
+                    <button class="tool-card" data-tool="lowercase">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="4 7 4 4 20 4 20 7"/>
+                            <line x1="9" y1="20" x2="15" y2="20"/>
+                            <line x1="12" y1="4" x2="12" y2="20"/>
+                        </svg>
+                        <h4>lowercase</h4>
+                        <p>Convert all text to lowercase</p>
+                    </button>
+                    <button class="tool-card" data-tool="titlecase">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="4 7 4 4 20 4 20 7"/>
+                            <line x1="9" y1="20" x2="15" y2="20"/>
+                            <line x1="12" y1="4" x2="12" y2="20"/>
+                        </svg>
+                        <h4>Title Case</h4>
+                        <p>Convert to title case (Capitalize Each Word)</p>
+                    </button>
+                </div>
+
+                <div class="tools-editor">
+                    <div class="panel-header">
+                        <h3>Text Editor</h3>
+                        <div class="panel-actions">
+                            <button class="btn btn-sm" id="clearToolsEditor">Clear</button>
+                            <button class="btn btn-sm" id="copyToolsEditor">Copy</button>
+                        </div>
+                    </div>
+                    <textarea id="toolsEditor" class="text-editor" placeholder="Paste text here and use tools above..."></textarea>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/cleaner.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

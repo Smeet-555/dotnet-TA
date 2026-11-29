@@ -1,0 +1,38 @@
+# .NET build output
+[Bb]in/
+[Oo]bj/
+[Aa]rtifacts/
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+
+# Visual Studio and editor settings
+.vs/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# Local tooling and dependencies
+.local/
+node_modules/
+*.nuget.props
+*.nuget.targets
+project.lock.json
+project.fragment.lock.json
+
+# Test and coverage output
+coverage/
+*.coverage
+*.coveragexml
+
+# Local databases and logs
+*.mdf
+*.ldf
+*.ndf
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db

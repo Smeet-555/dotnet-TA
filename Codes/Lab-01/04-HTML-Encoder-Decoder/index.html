@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeConvert - HTML Encoder/Decoder</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="16 18 22 12 16 6"/>
+                    <polyline points="8 6 2 12 8 18"/>
+                </svg>
+                <span class="logo-text">CodeConvert</span>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-icon" id="themeToggle" title="Toggle Theme">
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/>
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Description -->
+            <div class="description-section">
+                <h1>HTML Encoder / Decoder</h1>
+                <p>Safely convert text to HTML entities and back. Perfect for displaying code in web pages or handling special characters.</p>
+            </div>
+
+            <!-- Converter Panel -->
+            <div class="converter-panel">
+                <!-- Input Section -->
+                <div class="editor-section input-section">
+                    <div class="editor-header">
+                        <h3>Input</h3>
+                        <div class="editor-actions">
+                            <button class="btn btn-sm" id="clearInput" title="Clear Input">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="3 6 5 6 21 6"/>
+                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                </svg>
+                                Clear
+                            </button>
+                            <button class="btn btn-sm" id="pasteInput" title="Paste">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                                    <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+                                </svg>
+                                Paste
+                            </button>
+                        </div>
+                    </div>
+                    <textarea 
+                        id="inputEditor" 
+                        class="code-editor" 
+                        placeholder="Enter text or HTML to encode/decode..."
+                        spellcheck="false"
+                    ></textarea>
+                    <div class="editor-footer">
+                        <span class="char-count" id="inputCount">0 characters</span>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-section">
+                    <button class="action-btn primary" id="encodeBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                        Encode
+                    </button>
+                    <button class="action-btn secondary" id="decodeBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="15 18 9 12 15 6"/>
+                        </svg>
+                        Decode
+                    </button>
+                    <button class="action-btn swap" id="swapBtn" title="Swap Input/Output">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 16V4M7 4L3 8M7 4L11 8M17 8v12M17 20l-4-4M17 20l4-4"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Output Section -->
+                <div class="editor-section output-section">
+                    <div class="editor-header">
+                        <h3>Output</h3>
+                        <div class="editor-actions">
+                            <button class="btn btn-sm" id="clearOutput" title="Clear Output">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="3 6 5 6 21 6"/>
+                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                </svg>
+                                Clear
+                            </button>
+                            <button class="btn btn-sm" id="copyOutput" title="Copy Output">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                                </svg>
+                                Copy
+                            </button>
+                        </div>
+                    </div>
+                    <textarea 
+                        id="outputEditor" 
+                        class="code-editor" 
+                        placeholder="Encoded/decoded result will appear here..."
+                        readonly
+                        spellcheck="false"
+                    ></textarea>
+                    <div class="editor-footer">
+                        <span class="char-count" id="outputCount">0 characters</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Options -->
+            <div class="options-section">
+                <h3>Options</h3>
+                <div class="options-grid">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="liveConversion">
+                        <span class="checkbox-custom"></span>
+                        <span>Live Conversion</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="preserveFormatting">
+                        <span class="checkbox-custom"></span>
+                        <span>Preserve Newlines</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Examples -->
+            <div class="examples-section">
+                <h3>Example Conversions</h3>
+                <div class="examples-grid">
+                    <div class="example-card" data-example="basic">
+                        <h4>Basic HTML</h4>
+                        <code>&lt;div&gt;Hello&lt;/div&gt;</code>
+                    </div>
+                    <div class="example-card" data-example="symbols">
+                        <h4>Special Symbols</h4>
+                        <code>&amp;copy; 2024 &amp;trade;</code>
+                    </div>
+                    <div class="example-card" data-example="quotes">
+                        <h4>Quotes</h4>
+                        <code>&quot;Hello World&quot;</code>
+                    </div>
+                    <div class="example-card" data-example="math">
+                        <h4>Math Symbols</h4>
+                        <code>E = mc&amp;sup2;</code>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/converter.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
