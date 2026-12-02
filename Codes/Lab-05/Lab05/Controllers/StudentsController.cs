@@ -1,4 +1,3 @@
-using Microsoft.AspNetCore.Mvc;
 using Lab05.Data;
 using Lab05.Models;
 
